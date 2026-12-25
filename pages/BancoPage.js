@@ -1,11 +1,10 @@
 export class BancoPage {
   constructor(page) {
     this.page = page;
-    this.menuBanco = page.getByTestId('module-btn-banking');
-    this.campoValor = page.getByTestId('deposit-amount');
-    this.botaoDepositar = page.getByTestId('deposit-submit');
-  }
-
+    this.menuBanco = page.getByRole('heading', { name: 'Banco QA' }).locator('..').getByRole('button', { name: 'Acessar' });
+    this.campoValor = page.getByLabel('Valor do depósito');
+    this.botaoDepositar = page.getByRole('button', { name: 'Adicionar saldo' });
+}
   async abrir() {
     await this.menuBanco.click();
   }
